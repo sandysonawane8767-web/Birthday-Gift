@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ff6ec4,#7873f5);
+text-align:center;
+color:white;
+}
+
+
+.container{
+z-index:10;
+padding:20px;
+animation:fadeIn 2s;
+}
+
+
+h1{
+font-size:45px;
+animation:bounce 2s infinite;
+}
+
+
+h2{
+margin-top:15px;
+font-size:28px;
+}
+
+
+p{
+margin-top:15px;
+font-size:20px;
+}
+
+
+button{
+margin-top:25px;
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:50px;
+background:#fff;
+color:#ff4081;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+
+button:hover{
+transform:scale(1.08);
+}
+
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+
+@media(max-width:600px){
+h1{
+font-size:34px;
+}
+h2{
+font-size:22px;
+}
+p{
+font-size:17px;
+}
+}
+</style>
+</head>
+
+
+<body>
+
+
+<canvas id="confetti"></canvas>
+
+
+<div class="container">
+<h1>🎉 Happy Birthday 🎂</h1>
+
+
+<h2>Dear Friend ❤️</h2>
+
+
+<p>
+May your day be filled with happiness, laughter,
+love, success and lots of cake! 🎁🎈
+</p>
+
+
+<button onclick="celebrate()">
+🎊 Celebrate 🎊
+</button>
+</div>
+
+
+<script>
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+
+window.onresize=()=>{
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+};
+
+
+const pieces=[];
+
+
+function random(min,max){
+return Math.random()*(max-min)+min;
+}
+
+
+for(let i=0;i<200;i++){
+pieces.push({
+x:random(0,canvas.width),
+y:random(-canvas.height,0),
+r:random(4,8),
+d:random(2,6),
+color:`hsl(${Math.random()*360},100%,60%)`,
+tilt:random(-10,10)
+});
+}
+
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+
+pieces.forEach(p=>{
+ctx.beginPath();
+ctx.fillStyle=p.color;
+ctx.fillRect(p.x,p.y,p.r,p.r*2);
+
+
+p.y+=p.d;
+p.x+=Math.sin(p.y*0.02);
+
+
+if(p.y>canvas.height){
+p.y=-20;
+p.x=random(0,canvas.width);
+}
+});
+
+
+requestAnimationFrame(draw);
+}
+
+
+draw();
+
+
+function celebrate(){
+for(let i=0;i<50;i++){
+pieces.push({
+x:random(0,canvas.width),
+y:random(-100,0),
+r:random(4,8),
+d:random(3,8),
+color:`hsl(${Math.random()*360},100%,60%)`
+});
+}
+
+
+alert("🎉 Happy Birthday! Have an Amazing Day! 🎂");
+}
+</script>
+
+
+</body>
+</html>
